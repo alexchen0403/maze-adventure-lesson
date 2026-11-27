@@ -498,7 +498,7 @@ body[data-level="k"] #block-21 .fill{
 .k-saves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-height:0}
 .k-saves:empty{display:none}
 .k-save-slot{position:relative;min-width:0}
-.k-save-thumb{display:block;width:100%;aspect-ratio:5/4;min-height:56px;padding:4px;border-radius:12px;border:2.5px solid var(--soft);background:var(--k-save-bg);box-shadow:var(--shadow-btn);overflow:hidden;touch-action:manipulation;transition:transform .1s,border-color .15s}
+.k-save-thumb{display:block;width:100%;aspect-ratio:7/5;min-height:56px;padding:4px;border-radius:12px;border:2.5px solid var(--soft);background:var(--k-save-bg);box-shadow:var(--shadow-btn);overflow:hidden;touch-action:manipulation;transition:transform .1s,border-color .15s}
 .k-save-thumb:active{transform:scale(.93);border-color:var(--accent)}
 .k-save-thumb svg{display:block;width:100%;height:100%;border-radius:8px}
 .k-save-del{position:absolute;top:-6px;right:-6px;width:30px;height:30px;min-width:30px;min-height:30px;border-radius:50%;background:var(--coral);color:#fff;font-size:15px;font-weight:800;line-height:1;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25);touch-action:manipulation}
@@ -515,7 +515,7 @@ body[data-level="k"] #block-21 .fill{
 /* 互動 1：排路給小車走 */
 .k1-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,calc(400 * var(--u)));gap:calc(20 * var(--u));align-items:stretch;min-height:0}
 .k1-board-shell{height:100%;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center}
-.k1-board{position:relative;width:min(100cqw,125cqh);height:auto;aspect-ratio:5/4;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:calc(8 * var(--u));padding:calc(14 * var(--u));border-radius:calc(22 * var(--u));background:var(--k-mat);border:calc(4 * var(--u)) solid var(--k-mat-border);box-shadow:calc(8 * var(--u)) calc(8 * var(--u)) 0 2px var(--soft);touch-action:none}
+.k1-board{position:relative;width:min(100cqw,140cqh);height:auto;aspect-ratio:7/5;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:calc(8 * var(--u));padding:calc(14 * var(--u));border-radius:calc(22 * var(--u));background:var(--k-mat);border:calc(4 * var(--u)) solid var(--k-mat-border);box-shadow:calc(8 * var(--u)) calc(8 * var(--u)) 0 2px var(--soft);touch-action:none}
 .k1-cell{position:relative;min-width:0;min-height:0;border-radius:calc(14 * var(--u));border:2px dashed var(--k-mat-dash);background:var(--k-mat-cell);padding:0;overflow:visible;touch-action:none;transition:background .15s,border-color .15s,transform .1s}
 .k1-cell:active:not([disabled]){transform:scale(.93)}
 .k1-cell.is-start{background:var(--k-start);border-style:solid;border-color:var(--blue)}
@@ -535,7 +535,7 @@ body[data-level="k"] #block-21 .fill{
 .k1-flag{position:absolute;inset:8%;pointer-events:none;z-index:3;display:grid;place-items:center}
 .k1-flag svg{width:84%;height:84%;overflow:visible}
 .k1-flag.waving .k1-flag-cloth{transform-box:fill-box;transform-origin:10% 50%;animation:k1-wave .35s ease-in-out 7 alternate}
-.k1-car{position:absolute;z-index:5;width:16.5%;aspect-ratio:1/1;transform:translate(-50%,-50%);pointer-events:none;will-change:left,top,transform}
+.k1-car{position:absolute;z-index:5;width:12%;aspect-ratio:1/1;transform:translate(-50%,-50%);pointer-events:none;will-change:left,top,transform}
 .k1-car-inner{width:100%;height:100%}
 .k1-car svg{display:block;width:100%;height:100%;filter:drop-shadow(0 5px 6px rgba(30,45,55,.22))}
 .k1-car.driving .k1-car-inner{animation:k-car-bob .26s ease-in-out infinite alternate}
@@ -646,7 +646,7 @@ html.k-full-on .bar,html.k-full-on .bottom{visibility:hidden}
     margin-top:10px!important;
   }
   .k1-wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:12px}
-  .k1-board{width:min(100cqw,125cqh);gap:6px;padding:10px}
+  .k1-board{width:min(100cqw,140cqh);gap:6px;padding:10px}
   .k1-side{gap:10px}
   .k1-side-top{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
   .k1-go-btn{min-height:64px;font-size:26px}
@@ -953,9 +953,9 @@ document.querySelectorAll('.k1-wrap,.k2-wrap').forEach(el=>{
   const savesWrap=document.querySelector('#k1-saves');
   if(!board||!carEl)return;
 
-  const COLS=5,ROWS=4,MAX_SAVES=6,MAX_UNDO=60;
-  const SAVE_KEY='maze_w4_k1_saves_v1';
-  const OBSTACLES={'0,2':'rock','2,1':'puddle','1,4':'rock'};
+  const COLS=7,ROWS=5,MAX_SAVES=6,MAX_UNDO=60;
+  const SAVE_KEY='maze_w4_k1_saves_v2_7x5';
+  const OBSTACLES={'0,3':'rock','2,1':'puddle','1,5':'rock','3,4':'rock','4,2':'puddle'};
   const isStart=(r,c)=>r===0&&c===0;
   const isEnd=(r,c)=>r===ROWS-1&&c===COLS-1;
   const isObs=(r,c)=>Boolean(OBSTACLES[`${r},${c}`]);
@@ -1409,7 +1409,7 @@ document.querySelectorAll('.k1-wrap,.k2-wrap').forEach(el=>{
 
   // 本機儲存與縮圖（最多 6 個）
   function thumbSVG(entry){
-    let rects='<rect width="100" height="80" rx="8" fill="var(--k-mat)"/>';
+    let rects=`<rect width="${COLS*20}" height="${ROWS*20}" rx="8" fill="var(--k-mat)"/>`;
     for(let r=0;r<ROWS;r++){
       for(let c=0;c<COLS;c++){
         const x=c*20+2,y=r*20+2;
@@ -1426,8 +1426,8 @@ document.querySelectorAll('.k1-wrap,.k2-wrap').forEach(el=>{
         }
       }
     }
-    rects+='<circle cx="10" cy="10" r="4.5" fill="#4fb3e8"/><circle cx="90" cy="70" r="4.5" fill="#f2786a"/>';
-    return `<svg viewBox="0 0 100 80" aria-hidden="true">${rects}</svg>`;
+    rects+=`<circle cx="10" cy="10" r="4.5" fill="#4fb3e8"/><circle cx="${COLS*20-10}" cy="${ROWS*20-10}" r="4.5" fill="#f2786a"/>`;
+    return `<svg viewBox="0 0 ${COLS*20} ${ROWS*20}" aria-hidden="true">${rects}</svg>`;
   }
   function persistSaves(){
     try{localStorage.setItem(SAVE_KEY,JSON.stringify(saves))}catch(e){}
